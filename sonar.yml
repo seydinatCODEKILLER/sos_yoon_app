@@ -1,0 +1,46 @@
+name: Qualité du code (SonarQube Cloud)
+
+# Lancé à chaque envoi sur main et à chaque demande de fusion (pull request) vers main.
+# Ne touche ni AWS ni le déploiement : c'est un contrôle de qualité, séparé de deploy.yml.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: sonar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Historique complet : Sonar s'en sert pour savoir ce qui est nouveau dans le code
+          fetch-depth: 0
+
+      # La version de pnpm est lue dans le champ "packageManager" de package.json
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Tests avec couverture : produit coverage/lcov.info, lu par Sonar.
+      # Ignoré tant que le script « test:coverage » n'existe pas dans package.json.
+      - run: pnpm run --if-present test:coverage
+
+      - name: Analyse SonarQube Cloud
+        uses: SonarSource/sonarqube-scan-action@v7
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
