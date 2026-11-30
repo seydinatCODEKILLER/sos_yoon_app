@@ -43,6 +43,7 @@ export function EnvoiDemandeEnAttentePage() {
           fichier,
           dureeSecondes: d.dureeSecondes,
           motsCles: d.motsCles ?? [],
+          langue: d.langue,
           localisation: d.localisation,
         });
       }

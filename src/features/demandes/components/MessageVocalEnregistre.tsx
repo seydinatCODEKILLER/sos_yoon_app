@@ -4,7 +4,8 @@ import { LocalisationCard } from "./LocalisationCard";
 import { MotsClesPicker } from "./MotsClesPicker";
 import type { AudioEnregistre } from "../hooks/useVoiceRecorder";
 import type { LocalisationPartagee } from "../hooks/useLocalisationPartagee";
-import type { MotCleFrequent } from "../types/demande.types";
+import type { LangueVocale, MotCleFrequent } from "../types/demande.types";
+import { LangueVocaleChoix } from "./LangueVocaleChoix";
 import { formatHorloge } from "../lib/formatDuration";
 
 interface MessageVocalEnregistreProps {
@@ -17,6 +18,8 @@ interface MessageVocalEnregistreProps {
   loadingMotsCles: boolean;
   motsCles: string[];
   onToggleMotCle: (motCle: string) => void;
+  langue: LangueVocale;
+  onLangueChange: (langue: LangueVocale) => void;
 }
 
 export function MessageVocalEnregistre({
@@ -29,6 +32,8 @@ export function MessageVocalEnregistre({
   loadingMotsCles,
   motsCles,
   onToggleMotCle,
+  langue,
+  onLangueChange,
 }: MessageVocalEnregistreProps) {
   const pret = localisation.status === "shared" && !!localisation.localisation;
 
@@ -69,6 +74,16 @@ export function MessageVocalEnregistre({
 
         <div className="mt-4">
           <LecteurAudio src={audio.url} blob={audio.blob} dureeSecondes={audio.dureeSecondes} />
+        </div>
+
+        {/* Dernière chance de corriger la langue avant l'envoi */}
+        <div className="mt-4 border-t border-ink/8 pt-4">
+          <LangueVocaleChoix
+            valeur={langue}
+            onChange={onLangueChange}
+            disabled={isSubmitting}
+            libelle="Langue du message"
+          />
         </div>
       </section>
 

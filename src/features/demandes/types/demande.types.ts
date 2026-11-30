@@ -1,5 +1,8 @@
 export type TypeSaisie = "TEXTE" | "VOCAL";
 
+/** Langue parlée dans un message vocal : le backend choisit la transcription (français ou wolof) d'après elle */
+export type LangueVocale = "FRANCAIS" | "WOLOF";
+
 export interface MotCleFrequent {
   motCle: string;
   libelle: string;
@@ -29,6 +32,8 @@ export interface CreerDemandeVocalePayload {
   dureeSecondes: number;
   /** Facultatifs, mais utiles : sans transcription, ils guident la qualification */
   motsCles: string[];
+  /** Facultatif : sans elle, le backend prend la langue du profil (français par défaut) */
+  langue?: LangueVocale;
   localisation: LocalisationPayload;
 }
 

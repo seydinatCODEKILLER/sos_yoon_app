@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { DemandeEcriteValues } from "../schema/demandeEcrite.schema";
-import type { LocalisationPayload } from "../types/demande.types";
+import type { LangueVocale, LocalisationPayload } from "../types/demande.types";
 
 /** Durée de conservation d'une demande de visiteur : 24 h */
 const VALIDITE_MS = 24 * 60 * 60 * 1000;
@@ -17,6 +17,8 @@ interface DonneesVocale {
   dureeSecondes: number;
   /** Mots-clés choisis avec l'enregistrement (l'audio lui-même est dans IndexedDB) */
   motsCles: string[];
+  /** Absente pour une demande gardée avant l'ajout du choix de langue */
+  langue?: LangueVocale;
   localisation: LocalisationPayload;
 }
 

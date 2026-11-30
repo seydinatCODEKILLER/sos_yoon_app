@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/features/auth/store/auth.store";
 import { toast } from "@/shared/lib/toast";
 import type { DemandeEcriteValues } from "../schema/demandeEcrite.schema";
-import type { LocalisationPayload } from "../types/demande.types";
+import type { LangueVocale, LocalisationPayload } from "../types/demande.types";
 import { useDemandeEnAttente } from "../store/demandeEnAttente.store";
 import { sauverAudio } from "../lib/stockageAudio";
 import { visiteurRoutes } from "../lib/visiteurRoutes";
@@ -26,6 +26,7 @@ export function useDemandeVisiteur() {
     audio: { blob: Blob; dureeSecondes: number },
     localisation: LocalisationPayload,
     motsCles: string[] = [],
+    langue: LangueVocale = "FRANCAIS",
   ) {
     setIsSaving(true);
     const ok = await sauverAudio(audio.blob);
@@ -41,6 +42,7 @@ export function useDemandeVisiteur() {
       type: "VOCALE",
       dureeSecondes: audio.dureeSecondes,
       motsCles,
+      langue,
       localisation,
     });
     navigate(visiteurRoutes.inscription);

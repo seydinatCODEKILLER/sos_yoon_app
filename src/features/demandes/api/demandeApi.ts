@@ -61,7 +61,7 @@ export const demandesApi: DemandesApi = {
     return data;
   },
 
-  async creerVocale({ fichier, dureeSecondes, motsCles, localisation }) {
+  async creerVocale({ fichier, dureeSecondes, motsCles, langue, localisation }) {
     const extension = fichier.type.includes("mp4")
       ? "m4a"
       : fichier.type.includes("ogg")
@@ -70,7 +70,13 @@ export const demandesApi: DemandesApi = {
     const form = new FormData();
     form.append(
       "donnees",
-      JSON.stringify({ typeSaisie: "VOCAL", dureeSecondes, motsCles, localisation }),
+      JSON.stringify({
+        typeSaisie: "VOCAL",
+        dureeSecondes,
+        motsCles,
+        langue,
+        localisation,
+      }),
     );
     form.append("fichier", fichier, `message-vocal.${extension}`);
     const { data } = await apiClient.post<DemandeCreee>("/demandes", form);

@@ -11,6 +11,8 @@ import { MessageVocalEnregistre } from "./MessageVocalEnregistre";
 import { useLocalisationPartagee } from "../hooks/useLocalisationPartagee";
 import { useEnvoyerDemande } from "../hooks/useEnvoyerDemande";
 import { useDemandeVisiteur } from "../hooks/useDemandeVisiteur";
+import { useLangueVocale } from "../hooks/useLangueVocale";
+import { LangueVocaleChoix } from "./LangueVocaleChoix";
 
 const BARS = [10, 16, 24, 32, 22, 28, 14, 26, 18, 12, 8];
 
@@ -149,6 +151,7 @@ export function MessageVocalPanel({ active, onWrite }: MessageVocalPanelProps) {
   const { data: motsClesFrequents, isLoading: loadingMotsCles } =
     useMotsClesFrequents();
   const { estVisiteur, garderVocale, isSaving } = useDemandeVisiteur();
+  const { langue, setLangue } = useLangueVocale();
 
   useEffect(() => {
     if (!active && status === "recording") reset();
@@ -161,7 +164,7 @@ export function MessageVocalPanel({ active, onWrite }: MessageVocalPanelProps) {
   const handleSend = async () => {
     if (!audio || !localisation.localisation) return;
     if (estVisiteur) {
-      await garderVocale(audio, localisation.localisation, motsCles);
+      await garderVocale(audio, localisation.localisation, motsCles, langue);
       return;
     }
     // Une seule requête : audio + position + mots-clés (POST /demandes, spec 8.1)
@@ -169,6 +172,7 @@ export function MessageVocalPanel({ active, onWrite }: MessageVocalPanelProps) {
       fichier: audio.blob,
       dureeSecondes: audio.dureeSecondes,
       motsCles,
+      langue,
       localisation: localisation.localisation,
     });
   };
@@ -206,6 +210,8 @@ export function MessageVocalPanel({ active, onWrite }: MessageVocalPanelProps) {
         loadingMotsCles={loadingMotsCles}
         motsCles={motsCles}
         onToggleMotCle={toggleMotCle}
+        langue={langue}
+        onLangueChange={setLangue}
       />
     );
   }
@@ -214,6 +220,14 @@ export function MessageVocalPanel({ active, onWrite }: MessageVocalPanelProps) {
   return (
     <div className="flex flex-1 flex-col">
       <div className="flex flex-1 flex-col items-center justify-center py-4">
+        {/* Avant de parler : dans quelle langue ? (pré-rempli avec le profil) */}
+        <div
+          inert={recording || requesting}
+          className={recording || requesting ? "opacity-50" : undefined}
+        >
+          <LangueVocaleChoix valeur={langue} onChange={setLangue} />
+        </div>
+
         <div className="relative grid size-72 place-items-center">
           <motion.span
             aria-hidden
