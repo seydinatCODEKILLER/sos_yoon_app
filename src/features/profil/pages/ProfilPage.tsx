@@ -4,6 +4,7 @@ import {
   Bell,
   ChevronRight,
   KeyRound,
+  Languages,
   Loader2,
   LogOut,
   Smartphone,
@@ -18,7 +19,11 @@ import {
   useProfil,
   useSupprimerPhoto,
 } from "../hooks/useProfil";
-import { libelleInscription, masquerTelephone } from "../lib/formatProfil";
+import {
+  libelleInscription,
+  libelleLangue,
+  masquerTelephone,
+} from "../lib/formatProfil";
 import { profilRoutes } from "../lib/profilRoutes";
 import { AvatarProfil } from "../components/AvatarProfil";
 import { ProfilLigne } from "../components/ProfilLigne";
@@ -145,6 +150,12 @@ export function ProfilPage() {
                     : "Désactivées"
                   : ""
               }
+            />
+            <ProfilLigne
+              to={profilRoutes.langue}
+              icone={<Languages className={ICONE} />}
+              libelle="Langue"
+              valeur={libelleLangue(profil.languePreferee)}
             />
           </ProfilSection>
 

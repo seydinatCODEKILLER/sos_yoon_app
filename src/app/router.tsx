@@ -22,6 +22,7 @@ import { ProfilPage } from "@/features/profil/pages/ProfilPage";
 import { CodeSecretPage } from "@/features/profil/pages/CodeSecretPage";
 import { MesInformationsPage } from "@/features/profil/pages/MesInformationsPage";
 import PreferencesNotificationsPage from "@/features/profil/pages/PreferencesNotificationsPage";
+import PreferencesLanguePage from "@/features/profil/pages/PreferencesLanguePage";
 import { SupprimerComptePage } from "@/features/profil/pages/SupprimerComptePage";
 import { VisiteurLayout } from "@/layouts/VisiteurLayout";
 import { EnvoiDemandeEnAttentePage } from "@/features/demandes/pages/EnvoiDemandeEnAttentePage";
@@ -161,6 +162,10 @@ export const router = createBrowserRouter([
           {
             path: "/app/profil/notifications",
             element: <PreferencesNotificationsPage />,
+          },
+          {
+            path: "/app/profil/langue",
+            element: <PreferencesLanguePage />,
           },
           { path: "/app/profil/telephone", element: <ChangerTelephonePage /> },
         ],

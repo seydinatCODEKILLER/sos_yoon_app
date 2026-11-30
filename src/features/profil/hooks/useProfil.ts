@@ -3,7 +3,11 @@ import { toast } from "@/shared/lib/toast";
 import { useAuthStore } from "@/features/auth/store/auth.store";
 import { profilService } from "../services/profilService";
 import { redimensionnerEnCarre } from "../lib/redimensionnerImage";
-import type { ModifierProfilPayload, ProfilParticulier } from "../types/profil.types";
+import type {
+  LanguePreferee,
+  ModifierProfilPayload,
+  ProfilParticulier,
+} from "../types/profil.types";
 
 const CLE = ["profil"] as const;
 
@@ -69,6 +73,17 @@ export function useModifierProfil() {
     onSuccess: (profil) => {
       queryClient.setQueryData<ProfilParticulier>(CLE, profil);
       synchroniserSession(profil);
+    },
+  });
+}
+
+export function useModifierLangue() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (langue: LanguePreferee) => profilService.modifierLangue(langue),
+    onSuccess: (profil) => {
+      queryClient.setQueryData<ProfilParticulier>(CLE, profil);
     },
   });
 }

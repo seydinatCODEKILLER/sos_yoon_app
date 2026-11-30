@@ -17,3 +17,7 @@ export function libelleInscription(iso: string) {
   });
   return `Inscrit en ${mois}`;
 }
+/** "WOLOF" → "Wolof" ; non choisie → "Français" (langue utilisée par défaut) */
+export function libelleLangue(langue: string | null) {
+  return langue?.toUpperCase() === "WOLOF" ? "Wolof" : "Français";
+}

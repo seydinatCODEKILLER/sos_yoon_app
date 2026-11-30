@@ -4,6 +4,7 @@ import type {
   ConfirmerChangementTelephonePayload,
   DemanderChangementTelephonePayload,
   EnvoiCodeTelephone,
+  LanguePreferee,
   ModifierProfilPayload,
   ProfilParticulier,
   Region,
@@ -16,6 +17,8 @@ export interface ProfilApi {
   supprimerPhoto(): Promise<void>;
   changerCodeSecret(payload: ChangerCodeSecretPayload): Promise<void>;
   modifier(payload: ModifierProfilPayload): Promise<ProfilParticulier>;
+  /** PUT /particulier/profil avec la seule langue : les autres champs, absents, ne changent pas */
+  modifierLangue(langue: LanguePreferee): Promise<ProfilParticulier>;
   /** Envoie un code SMS au NOUVEAU numéro (l'ancien reste valable) */
   demanderChangementTelephone(
     payload: DemanderChangementTelephonePayload,
@@ -48,6 +51,14 @@ export const profilApi: ProfilApi = {
 
   async supprimerPhoto() {
     await apiClient.delete("/particulier/profil/photo");
+  },
+
+  async modifierLangue(langue) {
+    const { data } = await apiClient.put<ProfilParticulier>(
+      "/particulier/profil",
+      { languePreferee: langue },
+    );
+    return data;
   },
 
   async changerCodeSecret(payload) {

@@ -31,6 +31,7 @@ export interface ProfilParticulier {
   photoUrl: string | null;
   region: Region | null;
   zone: ZoneRef | null;
+  /** "FRANCAIS" | "WOLOF" ; null tant que non choisie (traitée comme le français) */
   languePreferee: string | null;
   /** false tant que prénom et nom sont vides */
   profilComplete: boolean;
@@ -52,6 +53,9 @@ export interface ModifierProfilPayload {
   regionId: string;
   zoneId: string;
 }
+
+/** Langue des demandes vocales : le backend choisit la transcription (français ou wolof) d'après elle */
+export type LanguePreferee = "FRANCAIS" | "WOLOF";
 
 /** POST /particulier/code-secret : codeActuel absent si aucun code n'est encore défini */
 export interface ChangerCodeSecretPayload {

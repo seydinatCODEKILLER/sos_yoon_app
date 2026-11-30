@@ -4,5 +4,6 @@ export const profilRoutes = {
   codeSecret: "/app/profil/code-secret",
   telephone: "/app/profil/telephone",
   notifications: "/app/profil/notifications",
+  langue: "/app/profil/langue",
   supprimer: "/app/profil/supprimer",
 };
