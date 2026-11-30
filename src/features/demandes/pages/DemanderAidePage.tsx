@@ -4,10 +4,18 @@ import type { TypeSaisie } from "../types/demande.types";
 import { MessageEcritForm } from "../components/MessageEcritForm";
 import { MessageVocalPanel } from "../components/MessageVocalPanel";
 import { TypeSaisieTabs } from "../components/TypeSaisieTabs";
+import { TelephoneRequis } from "../components/TelephoneRequis";
+import { useAuthStore } from "@/features/auth/store/auth.store";
 import { Button } from "@/shared/components/ui/button";
 
 export function DemanderAidePage() {
   const [type, setType] = useState<TypeSaisie>("VOCAL");
+  const user = useAuthStore((s) => s.user);
+
+  // Compte créé avec Google : le numéro est obligatoire avant de faire une demande
+  if (user?.role === "PARTICULIER" && !user.telephone) {
+    return <TelephoneRequis />;
+  }
 
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-8.5rem)] w-full max-w-3xl flex-col px-5 pb-6 pt-2 md:min-h-0 md:px-10 md:pb-12 md:pt-10">

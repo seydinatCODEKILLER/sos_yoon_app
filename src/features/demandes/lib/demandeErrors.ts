@@ -10,6 +10,8 @@ const MESSAGES: Record<string, string> = {
   AUCUN_PROFESSIONNEL_SUIVANT:
     "Aucun autre professionnel n'est disponible. Votre demande est transmise à l'équipe SOS Yoon.",
   TROP_DE_REQUETES: "Trop de tentatives. Réessayez dans un instant.",
+  TELEPHONE_REQUIS:
+    "Ajoutez votre numéro de téléphone : le professionnel doit pouvoir vous appeler.",
   RESEAU: "Connexion impossible. Vérifiez votre réseau.",
 };
 

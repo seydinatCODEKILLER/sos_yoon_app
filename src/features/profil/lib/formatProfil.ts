@@ -1,5 +1,6 @@
-/** "+221771234513" → "+221 77 ••• •• 13" */
-export function masquerTelephone(telephone: string) {
+/** "+221771234513" → "+221 77 ••• •• 13" ; aucun numéro (compte Google) → "À ajouter" */
+export function masquerTelephone(telephone: string | null) {
+  if (!telephone) return "À ajouter";
   const chiffres = telephone.replace(/\D/g, "");
   if (chiffres.startsWith("221") && chiffres.length === 12) {
     const local = chiffres.slice(3);

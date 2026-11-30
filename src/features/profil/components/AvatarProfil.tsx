@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Camera, Loader2 } from "lucide-react";
 import { mediaUrl } from "@/shared/lib/mediaUrl";
 import { toast } from "@/shared/lib/toast";
@@ -23,6 +23,9 @@ export function AvatarProfil({
 }: AvatarProfilProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const src = mediaUrl(photoUrl);
+  // Image injoignable (photo Google expirée, réseau…) : on affiche les initiales
+  const [srcEnErreur, setSrcEnErreur] = useState<string | null>(null);
+  const afficherPhoto = !!src && src !== srcEnErreur;
 
   const choisi = (e: React.ChangeEvent<HTMLInputElement>) => {
     const fichier = e.target.files?.[0];
@@ -43,9 +46,11 @@ export function AvatarProfil({
 
   return (
     <div className="relative shrink-0">
-      {src ? (
+      {afficherPhoto ? (
         <img
           src={src}
+          referrerPolicy="no-referrer"
+          onError={() => setSrcEnErreur(src)}
           alt="Votre photo de profil"
           className="size-20 rounded-full object-cover"
         />

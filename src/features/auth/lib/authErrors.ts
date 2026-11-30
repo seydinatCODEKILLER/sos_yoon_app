@@ -14,6 +14,17 @@ const MESSAGES: Record<string, string> = {
   CODE_SECRET_TROP_SIMPLE: "Choisissez un code moins évident (pas 0000, 1234…).",
   RESEAU: "Connexion impossible. Vérifiez votre réseau.",
 
+  // ── Connexion Google ──
+  JETON_GOOGLE_INVALIDE: "La connexion Google a échoué. Réessayez.",
+  EMAIL_GOOGLE_NON_VERIFIE:
+    "Votre adresse Gmail n'est pas vérifiée chez Google. Utilisez votre numéro de téléphone.",
+  GOOGLE_NON_CONFIGURE:
+    "La connexion Google est momentanément indisponible. Utilisez votre numéro de téléphone.",
+  TELEPHONE_DEJA_UTILISE:
+    "Ce numéro est déjà associé à un compte. Connectez-vous avec votre numéro et votre code secret.",
+  CHANGEMENT_SANS_CODE_INTERDIT:
+    "Ce numéro a été vérifié par SMS : changez-le avec un code de vérification.",
+
   // ── Professionnel (e-mail + mot de passe) ──
   IDENTIFIANTS_INVALIDES: "E-mail ou mot de passe incorrect.",
   EMAIL_DEJA_UTILISE:

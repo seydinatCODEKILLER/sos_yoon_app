@@ -26,7 +26,8 @@ export interface User {
   prenom: string | null;
   nom: string | null;
   photoUrl: string | null;
-  telephone: string; // format international : +221771234567
+  /** Format international : +221771234567. null : compte Google sans numéro (à demander avant une demande) */
+  telephone: string | null;
   email: string | null;
   statutCompte: StatutCompte;
   telephoneVerifie: boolean;

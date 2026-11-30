@@ -6,6 +6,8 @@ import { demandeErrorMessage } from "../lib/demandeErrors";
 import { viderDemandeEnAttente } from "../lib/demandeEnAttente";
 import { lireAudio } from "../lib/stockageAudio";
 import { useEnvoyerDemande } from "../hooks/useEnvoyerDemande";
+import { TelephoneRequis } from "../components/TelephoneRequis";
+import { useAuthStore } from "@/features/auth/store/auth.store";
 import {
   useDemandeEnAttente,
   type DemandeEnAttente,
@@ -26,6 +28,8 @@ export function EnvoiDemandeEnAttentePage() {
   // En cas de succès, useEnvoyerDemande ouvre l'écran de suivi
   const { envoyer, envoyerVocale } = useEnvoyerDemande();
   const demarre = useRef(false);
+  // Compte créé avec Google : pas d'envoi tant que le numéro n'est pas renseigné
+  const aUnNumero = useAuthStore((s) => !!s.user?.telephone);
 
   const { mutate, isError, error } = useMutation({
     mutationFn: async (d: DemandeEnAttente) => {
@@ -54,13 +58,23 @@ export function EnvoiDemandeEnAttentePage() {
 
   // Une seule fois, même en mode développement (StrictMode)
   useEffect(() => {
-    if (!demande || demarre.current) return;
+    if (!demande || !aUnNumero || demarre.current) return;
     demarre.current = true;
     mutate(demande);
-  }, [demande, mutate]);
+  }, [demande, aUnNumero, mutate]);
 
   // Rien à envoyer (page ouverte directement, ou demande expirée)
   if (!demande) return <Navigate to="/app" replace />;
+
+  // Le numéro enregistré met la session à jour : l'envoi part alors automatiquement
+  if (!aUnNumero) {
+    return (
+      <TelephoneRequis
+        texte="Votre demande est conservée. Indiquez le numéro sur lequel un professionnel pourra vous appeler, puis elle sera envoyée."
+        libelleBouton="Enregistrer et envoyer ma demande"
+      />
+    );
+  }
 
   const audioPerdu = isError && error instanceof AudioIntrouvable;
 

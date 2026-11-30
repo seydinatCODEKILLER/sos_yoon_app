@@ -59,6 +59,8 @@ function MobileHeader({ role }: { role: UserRole }) {
   const initials =
     `${user?.prenom?.[0] ?? ""}${user?.nom?.[0] ?? ""}`.toUpperCase();
   const photo = mediaUrl(user?.photoUrl);
+  // Image injoignable : on affiche les initiales
+  const [photoEnErreur, setPhotoEnErreur] = useState<string | null>(null);
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-paper/90 px-5 backdrop-blur">
@@ -74,8 +76,14 @@ function MobileHeader({ role }: { role: UserRole }) {
         aria-label="Mon profil"
         className="grid size-9 place-items-center overflow-hidden rounded-full bg-navy text-xs font-semibold text-paper ring-2 ring-white"
       >
-        {photo ? (
-          <img src={photo} alt="" className="size-full object-cover" />
+        {photo && photo !== photoEnErreur ? (
+          <img
+            src={photo}
+            alt=""
+            referrerPolicy="no-referrer"
+            onError={() => setPhotoEnErreur(photo)}
+            className="size-full object-cover"
+          />
         ) : initials ? (
           initials
         ) : (

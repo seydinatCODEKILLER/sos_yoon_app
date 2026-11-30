@@ -20,8 +20,8 @@ export interface Zone extends ZoneRef {
 /** <ProfilParticulier> (spec §2) */
 export interface ProfilParticulier {
   id: string;
-  /** Format international : "+221771234513" */
-  telephone: string;
+  /** Format international : "+221771234513". null : compte Google sans numéro */
+  telephone: string | null;
   telephoneVerifie: boolean;
   /** null tant que le profil n'est pas complété */
   prenom: string | null;

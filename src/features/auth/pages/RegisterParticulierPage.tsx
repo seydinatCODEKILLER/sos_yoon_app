@@ -5,6 +5,7 @@ import { viderDemandeEnAttente } from "@/features/demandes/lib/demandeEnAttente"
 import { visiteurRoutes } from "@/features/demandes/lib/visiteurRoutes";
 import { useDemandeEnAttente } from "@/features/demandes/store/demandeEnAttente.store";
 import { RegisterParticulierForm } from "../components/RegisterParticulierForm";
+import { ConnexionGoogle } from "../components/ConnexionGoogle";
 
 export function RegisterParticulierPage() {
   const [params] = useSearchParams();
@@ -36,6 +37,8 @@ export function RegisterParticulierPage() {
 
       <div className="mt-6 md:mt-8">
         <RegisterParticulierForm />
+        {/* La mention des CGU du formulaire (« En continuant… ») vaut aussi pour Google */}
+        <ConnexionGoogle mode="inscription" afficherCgu={false} />
       </div>
 
       <p className="mt-6 text-center text-sm text-ink/60">

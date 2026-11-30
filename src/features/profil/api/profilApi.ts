@@ -27,6 +27,8 @@ export interface ProfilApi {
   confirmerChangementTelephone(
     payload: ConfirmerChangementTelephonePayload,
   ): Promise<ProfilParticulier>;
+  /** Compte Google, numéro non vérifié : enregistre le numéro sans code SMS */
+  definirTelephone(nouveauTelephone: string): Promise<ProfilParticulier>;
   regions(): Promise<Region[]>;
   /** recherche : 2 caractères minimum, sinon omise (les 50 premières zones) */
   zones(regionId: string, recherche?: string): Promise<Zone[]>;
@@ -85,6 +87,14 @@ export const profilApi: ProfilApi = {
     const { data } = await apiClient.post<ProfilParticulier>(
       "/particulier/telephone/confirmer-changement",
       payload,
+    );
+    return data;
+  },
+
+  async definirTelephone(nouveauTelephone) {
+    const { data } = await apiClient.put<ProfilParticulier>(
+      "/particulier/telephone",
+      { nouveauTelephone },
     );
     return data;
   },

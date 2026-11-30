@@ -80,8 +80,11 @@ export function ProfilPage() {
         />
         <div className="min-w-0">
           <p className="truncate text-lg font-bold text-navy">{nomComplet}</p>
-          <p className="text-sm text-ink/70 tabular-nums">
-            {masquerTelephone(profil.telephone)}
+          {/* Compte Google sans numéro : l'adresse e-mail à la place (le numéro est à ajouter plus bas) */}
+          <p className="truncate text-sm text-ink/70 tabular-nums">
+            {profil.telephone
+              ? masquerTelephone(profil.telephone)
+              : (profil.email ?? "")}
           </p>
           <p className="mt-1 text-xs text-ink/50">
             {libelleInscription(profil.dateInscription)}

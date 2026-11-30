@@ -172,3 +172,11 @@ export interface DefinirCodeSecretPayload {
 export interface FinaliserInscriptionPayload {
   jetonInscription: string;
 }
+
+/** POST /auth/particulier/google */
+export interface ConnexionGooglePayload {
+  /** « credential » renvoyé par le bouton Google */
+  idToken: string;
+  cguAcceptees: boolean;
+  versionCgu: string;
+}

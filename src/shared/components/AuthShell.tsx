@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { ArrowLeft, Lock, Pencil, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Pencil, ShieldCheck } from "lucide-react";
 import { cn } from "@/shared/lib/utils";
 import { AuthVisualPanel } from "./AuthVisualPanel";
 
@@ -119,7 +119,11 @@ export function AuthShell({
           ) : (
             <div className="h-9" />
           )}
-          <img src="/images/logo-blanc.svg" alt="SOS Yoon" className="mt-10 h-4 w-auto" />
+          <img
+            src="/images/logo-blanc.svg"
+            alt="SOS Yoon"
+            className="mt-10 h-4 w-auto"
+          />
           {(tagline ?? panelTitle) && (
             <p className="mt-1 max-w-72 text-sm leading-snug text-paper/75">
               {tagline ?? panelTitle}
@@ -161,24 +165,29 @@ export function AuthShell({
               {badge ?? "Données chiffrées & confidentielles"}
             </span>
 
-{(backTo || onBack) && (() => {
-  const cls = cn(
-    "group items-center gap-1.5 text-xs font-medium text-ink/70 transition-colors hover:text-ink",
-    backLabel ? "inline-flex" : "hidden md:inline-flex",
-  );
-  const content = (
-    <>
-      <Pencil className="size-3.5 md:hidden" />
-      <ArrowLeft className="hidden size-3.5 transition-transform group-hover:-translate-x-0.5 md:block" />
-      {backLabel ?? "Retour"}
-    </>
-  );
-  return onBack ? (
-    <button type="button" onClick={onBack} className={cls}>{content}</button>
-  ) : (
-    <Link to={backTo!} className={cls}>{content}</Link>
-  );
-})()}
+            {(backTo || onBack) &&
+              (() => {
+                const cls = cn(
+                  "group items-center gap-1.5 text-xs font-medium text-ink/70 transition-colors hover:text-ink",
+                  backLabel ? "inline-flex" : "hidden md:inline-flex",
+                );
+                const content = (
+                  <>
+                    <Pencil className="size-3.5 md:hidden" />
+                    <ArrowLeft className="hidden size-3.5 transition-transform group-hover:-translate-x-0.5 md:block" />
+                    {backLabel ?? "Retour"}
+                  </>
+                );
+                return onBack ? (
+                  <button type="button" onClick={onBack} className={cls}>
+                    {content}
+                  </button>
+                ) : (
+                  <Link to={backTo!} className={cls}>
+                    {content}
+                  </Link>
+                );
+              })()}
           </header>
 
           <main className="relative z-10 flex flex-1 items-start py-4 md:items-center md:py-10">
@@ -193,7 +202,7 @@ export function AuthShell({
           </main>
 
           {/* Pied de page mobile */}
-          <footer className="relative z-10 mt-2 border-t border-ink/10 pt-4 text-center md:hidden">
+          {/* <footer className="relative z-10 mt-2 border-t border-ink/10 pt-4 text-center md:hidden">
             <p className="flex items-center justify-center gap-1.5 text-xs font-medium text-green-700">
               <Lock className="size-3.5" aria-hidden />
               Vos données sont chiffrées et protégées
@@ -201,14 +210,13 @@ export function AuthShell({
             <p className="mt-1 text-xs text-ink/40">
               © SOS YOON. Tous droits réservés.
             </p>
-          </footer>
+          </footer> */}
 
           {/* Pied de page desktop : inchangé */}
-          <footer className="relative z-10 hidden flex-wrap items-center justify-between gap-2 border-t border-ink/5 pt-4 text-xs text-navy/40 md:flex">
+          {/* <footer className="relative z-10 hidden flex-wrap items-center justify-between gap-2 border-t border-ink/5 pt-4 text-xs text-navy/40 md:flex">
             <span>
               © {new Date().getFullYear()} SOS YOON. Tous droits réservés.
             </span>
-            {/* TODO : brancher les vraies routes */}
             <nav className="flex gap-4">
               <a href="#" className="hover:text-ink">
                 Aide
@@ -220,7 +228,7 @@ export function AuthShell({
                 Contact
               </a>
             </nav>
-          </footer>
+          </footer> */}
         </div>
       </div>
     </div>

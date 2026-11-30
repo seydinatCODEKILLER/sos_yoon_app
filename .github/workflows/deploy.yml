@@ -56,6 +56,7 @@ jobs:
           VITE_SOXNA_WS_URL: ${{ vars.VITE_SOXNA_WS_URL }}
           VITE_CHATBOT_PRO_URL: ${{ vars.VITE_CHATBOT_PRO_URL }}
           VITE_CHATBOT_PRO_CABINET: ${{ vars.VITE_CHATBOT_PRO_CABINET }}
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:

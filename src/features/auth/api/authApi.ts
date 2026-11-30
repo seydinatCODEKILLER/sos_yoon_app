@@ -3,6 +3,7 @@ import type {
   AdminConnexionResponse,
   ChangerMotDePassePayload,
   CodeEnvoye,
+  ConnexionGooglePayload,
   DefinirCodeSecretPayload,
   DemanderCodeConnexionPayload,
   DemanderCodeInscriptionPayload,
@@ -99,6 +100,10 @@ export const authApi = {
     /** 202 : `type` indique le parcours en cours */
     renvoyerCode: (payload: RenvoyerCodePayload) =>
       post<CodeEnvoye>("/auth/particulier/renvoyer-code", payload),
+
+    /** 200 : connexion ou création de compte avec Google (jeton d'identité Google) */
+    connexionGoogle: (payload: ConnexionGooglePayload) =>
+      post<TokenResponse>("/auth/particulier/google", payload),
   },
 
   /* ── Professionnel : email + mot de passe ── */
