@@ -18,7 +18,6 @@ export default defineConfig({
         short_name: "SOS Yoon",
         description:
           "Urgence juridique : mise en relation immédiate avec un professionnel du droit.",
-        theme_color: "#E8600C",
         background_color: "#ffffff",
         display: "standalone",
         orientation: "portrait",
