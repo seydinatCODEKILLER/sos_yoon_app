@@ -26,7 +26,8 @@ export function useDemandeVisiteur() {
     audio: { blob: Blob; dureeSecondes: number },
     localisation: LocalisationPayload,
     motsCles: string[] = [],
-    langue: LangueVocale = "FRANCAIS",
+    // Absente : le service IA reconnaît la langue (français, wolof ou mélange)
+    langue?: LangueVocale,
   ) {
     setIsSaving(true);
     const ok = await sauverAudio(audio.blob);

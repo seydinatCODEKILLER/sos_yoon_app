@@ -18,8 +18,9 @@ interface MessageVocalEnregistreProps {
   loadingMotsCles: boolean;
   motsCles: string[];
   onToggleMotCle: (motCle: string) => void;
-  langue: LangueVocale;
-  onLangueChange: (langue: LangueVocale) => void;
+  /** Facultatifs : sans eux, pas de choix de langue (le service IA la reconnaît seul) */
+  langue?: LangueVocale;
+  onLangueChange?: (langue: LangueVocale) => void;
 }
 
 export function MessageVocalEnregistre({
@@ -76,15 +77,17 @@ export function MessageVocalEnregistre({
           <LecteurAudio src={audio.url} blob={audio.blob} dureeSecondes={audio.dureeSecondes} />
         </div>
 
-        {/* Dernière chance de corriger la langue avant l'envoi */}
-        <div className="mt-4 border-t border-ink/8 pt-4">
-          <LangueVocaleChoix
-            valeur={langue}
-            onChange={onLangueChange}
-            disabled={isSubmitting}
-            libelle="Langue du message"
-          />
-        </div>
+        {/* Choix de la langue seulement s'il est demandé (sinon reconnue automatiquement) */}
+        {langue && onLangueChange && (
+          <div className="mt-4 border-t border-ink/8 pt-4">
+            <LangueVocaleChoix
+              valeur={langue}
+              onChange={onLangueChange}
+              disabled={isSubmitting}
+              libelle="Langue du message"
+            />
+          </div>
+        )}
       </section>
 
       {/* Facultatif : aide à trouver plus vite le bon professionnel */}
