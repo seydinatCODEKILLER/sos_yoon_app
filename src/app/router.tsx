@@ -52,7 +52,8 @@ import ParametresAdminPage from "@/features/admin/pages/ParametresAdminPage";
 import { ChangerTelephonePage } from "@/features/profil/pages/ChangerTelephonePage";
 import { VerifierEmailPage } from "@/features/auth/pages/VerifierEmailPage";
 import { ChatbotProPage } from "@/features/professionnel/pages/ChatBotProPage";
-
+import { LIENS_EXTERNES } from "@/shared/lib/liensExternes";
+import { RedirectionExterne } from "@/shared/components/RedirectionExterne";
 export const router = createBrowserRouter([
   { path: "/", element: <RootGate /> },
 
@@ -81,7 +82,14 @@ export const router = createBrowserRouter([
   },
 
   // ─── Soxna Yoon : avec ou sans compte ───────────────────────────
-  { path: "/assistant", element: <AssistantPage /> },
+  {
+    path: "/assistant",
+    element: (
+      <RedirectionExterne url={LIENS_EXTERNES.soxna} nom="Soxna Yoon">
+        <AssistantPage />
+      </RedirectionExterne>
+    ),
+  },
 
   // ─── Visiteur (sans compte) ─────────────────────────────────────
   {
@@ -210,7 +218,14 @@ export const router = createBrowserRouter([
 
           {
             path: "/pro/chatbot",
-            element: <ChatbotProPage />,
+            element: (
+              <RedirectionExterne
+                url={LIENS_EXTERNES.chatbotPro}
+                nom="SOS Yoon Pro"
+              >
+                <ChatbotProPage />
+              </RedirectionExterne>
+            ),
             handle: { title: "Chatbot pro" },
           },
           {
