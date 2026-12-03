@@ -7,6 +7,7 @@ import { Label } from "@/shared/components/ui/label";
 import { registerParticulierSchema, type RegisterParticulierValues } from "../schema/registerParticulier.schema";
 import { useRegisterParticulier } from "../hooks/useRegisterParticulier";
 import { toInternationalPhone } from "../lib/phone";
+import { CONNEXION_TELEPHONE_ACTIVE } from "../lib/connexionTelephone";
 import { PhoneField } from "./PhoneField";
 
 const LEGAL_LINK = "underline underline-offset-2 hover:text-ink";
@@ -30,7 +31,11 @@ export function RegisterParticulierForm() {
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="w-full space-y-5">
+    <form
+      onSubmit={CONNEXION_TELEPHONE_ACTIVE ? onSubmit : (e) => e.preventDefault()}
+      noValidate
+      className="w-full space-y-5"
+    >
       <div className="space-y-1.5">
         <Label htmlFor="telephone" className="text-sm font-semibold text-ink">
           Numéro de téléphone
@@ -45,8 +50,8 @@ export function RegisterParticulierForm() {
 
       <button
         type="submit"
-        disabled={isSubmitting}
-        className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-signal text-sm font-semibold text-paper shadow-[0_8px_20px_rgba(249,97,13,0.3)] transition hover:brightness-105 disabled:opacity-60"
+        disabled={isSubmitting || !CONNEXION_TELEPHONE_ACTIVE}
+        className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-xl bg-signal text-sm font-semibold text-paper shadow-[0_8px_20px_rgba(249,97,13,0.3)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none disabled:hover:brightness-100"
       >
         {isSubmitting ? (
           <><Loader2 className="size-4 animate-spin" /> Envoi en cours…</>
@@ -54,6 +59,13 @@ export function RegisterParticulierForm() {
           <><MessageSquare className="size-4" /> Recevoir mon code de validation</>
         )}
       </button>
+
+      {!CONNEXION_TELEPHONE_ACTIVE && (
+        <p className="text-center text-sm text-ink/60">
+          L'inscription par numéro arrive bientôt. En attendant, utilisez{" "}
+          <span className="font-semibold text-ink">Continuer avec Google</span>.
+        </p>
+      )}
 
       <p className="text-center text-xs leading-relaxed text-ink/55">
         En continuant, vous acceptez les{" "}
